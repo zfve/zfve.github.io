@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ByteQuest</title>
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+<section class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <a class="auth-brand" href="#"><span class="auth-logo">▣</span><span>BYTEQUEST</span></a>
+    <p class="eyebrow">YOUR CODING ADVENTURE STARTS HERE</p>
+    <h1 id="authTitle">Welcome back!</h1>
+    <p class="auth-intro" id="authIntro">Log in to continue your programming journey.</p>
+    <form id="authForm">
+      <label for="authEmail">Email address</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+      <label class="name-label" id="nameLabel" for="authName" hidden>Display name</label>
+      <input id="authName" type="text" autocomplete="name" placeholder="Your name" hidden>
+      <button class="btn cyan auth-submit" id="authSubmit" type="submit">Log In →</button>
+    </form>
+    <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+    <p class="auth-switch"><span id="switchText">New to ByteQuest?</span> <button type="button" id="switchAuth">Create an account</button></p>
+    <p class="auth-footnote">Demo only: accounts and progress stay in this browser and on this device. Do not use a personal password.</p>
+  </div>
+</section>
+<div id="app" hidden>
+
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="logo">▣</span>
+    <span>BYTEQUEST</span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+  <nav id="navLinks">
+    <a class="active" href="#home">Home</a>
+    <a href="#lessons">Lesson Library</a>
+    <a href="#game">Play Game</a>
+    <a href="#progress">My Progress</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="student"><span id="currentUserEmail">Student</span> <button id="logoutBtn" type="button">Log out</button></div>
+</header>
+
+<main>
+
+  <!-- HOME DASHBOARD -->
+  <section class="hero" id="home">
+    <div>
+      <p class="eyebrow">YOUR CODING ADVENTURE STARTS HERE</p>
+
+      <h1>Welcome, Future<br>
+        <span>Programmer!</span>
+      </h1>
+
+      <p>
+        Learn the basics, practice your skills,
+        and level up one question at a time.
+      </p>
+
+      <a class="btn gold" href="#lessons">
+        ▣ Continue Learning
+      </a>
+
+      <a class="btn cyan" href="#game">
+        ▶ Play Quiz Game
+      </a>
+    </div>
+
+    <div class="hero-card">
+      <div class="pixel-face">☺</div>
+      <b>YOUR XP</b>
+      <h2 id="xp">0 XP</h2>
+
+      <div class="bar">
+        <span id="xpbar"></span>
+      </div>
+
+      <small>Earn XP by answering quiz questions.</small>
+    </div>
+  </section>
+
+  <!-- DASHBOARD STATISTICS -->
+  <section class="stats">
+    <article class="panel">
+      <small>CURRENT LEVEL</small>
+      <h2 id="currentLevel">Level 1</h2>
+      <p>Beginner</p>
+    </article>
+
+    <article class="panel">
+      <small>LESSONS REVIEWED</small>
+      <h2 id="reviewCount">0 / 6</h2>
+      <p>Keep building your knowledge.</p>
+    </article>
+
+    <article class="panel">
+      <small>QUIZ ATTEMPTS</small>
+      <h2 id="attemptCount">0</h2>
+      <p>Every attempt is practice.</p>
+    </article>
+  </section>
+
+  <!-- LESSON LIBRARY -->
+  <section id="lessons" class="section">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">STUDY FIRST, PLAY NEXT</p>
+        <h2>Lesson Library</h2>
+      </div>
+
+      <p>Review a topic before testing your skills.</p>
+    </div>
+
+    <div class="lesson-grid">
+
+      <article class="lesson panel">
+        <span class="lesson-icon">01</span>
+        <div>
+          <small>MODULE 1</small>
+          <h3>Variables</h3>
+          <p>Learn how variables store and assign data.</p>
+          <p class="status" id="status1">Not reviewed</p>
+          <button class="btn small review" data-id="1">
+            Mark as Reviewed
+          </button>
+        </div>
+      </article>
+
+      <article class="lesson panel">
+        <span class="lesson-icon">02</span>
+        <div>
+          <small>MODULE 2</small>
+          <h3>Data Types</h3>
+          <p>Explore integers, decimals, strings, characters, and booleans.</p>
+          <p class="status" id="status2">Not reviewed</p>
+          <button class="btn small review" data-id="2">
+            Mark as Reviewed
+          </button>
+        </div>
+      </article>
+
+      <article class="lesson panel">
+        <span class="lesson-icon">03</span>
+        <div>
+          <small>MODULE 3</small>
+          <h3>Operators</h3>
+          <p>Practice arithmetic, comparison, and logical operators.</p>
+          <p class="status" id="status3">Not reviewed</p>
+          <button class="btn small review" data-id="3">
+            Mark as Reviewed
+          </button>
+        </div>
+      </article>
+
+      <article class="lesson panel">
+        <span class="lesson-icon">04</span>
+        <div>
+          <small>MODULE 4</small>
+          <h3>Conditional Statements</h3>
+          <p>Learn how if, else if, and else control program flow.</p>
+          <p class="status" id="status4">Not reviewed</p>
+          <button class="btn small review" data-id="4">
+            Mark as Reviewed
+          </button>
+        </div>
+      </article>
+
+      <article class="lesson panel">
+        <span class="lesson-icon">05</span>
+        <div>
+          <small>MODULE 5</small>
+          <h3>Loops</h3>
+          <p>Repeat instructions with for and while loops.</p>
+          <p class="status" id="status5">Not reviewed</p>
+          <button class="btn small review" data-id="5">
+            Mark as Reviewed
+          </button>
+        </div>
+      </article>
+
+      <article class="lesson panel">
+        <span class="lesson-icon">06</span>
+        <div>
+          <small>MODULE 6</small>
+          <h3>Problem-Solving</h3>
+          <p>Combine programming concepts to solve simple problems.</p>
+          <p class="status" id="status6">Not reviewed</p>
+          <button class="btn small review" data-id="6">
+            Mark as Reviewed
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- QUIZ GAME -->
+  <section id="game" class="section game-section">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">PRACTICE YOUR SKILLS</p>
+        <h2>Play Game</h2>
+      </div>
+
+      <p>Six levels, with increasing difficulty.</p>
+    </div>
+
+    <div class="levels">
+      <button class="level selected" data-level="1">
+        <b>1</b>
+        <span>
+          <strong>Level 1</strong>
+          <small>Beginner · Variables</small>
+        </span>
+        <em>›</em>
+      </button>
+
+      <button class="level" data-level="2">
+        <b>2</b>
+        <span>
+          <strong>Level 2</strong>
+          <small>Beginner · Data Types</small>
+        </span>
+        <em>›</em>
+      </button>
+
+      <button class="level" data-level="3">
+        <b>3</b>
+        <span>
+          <strong>Level 3</strong>
+          <small>Intermediate · Operators</small>
+        </span>
+        <em>›</em>
+      </button>
+
+      <button class="level" data-level="4">
+        <b>4</b>
+        <span>
+          <strong>Level 4</strong>
+          <small>Intermediate · Conditionals</small>
+        </span>
+        <em>›</em>
+      </button>
+
+      <button class="level" data-level="5">
+        <b>5</b>
+        <span>
+          <strong>Level 5</strong>
+          <small>Advanced · Loops</small>
+        </span>
+        <em>›</em>
+      </button>
+
+      <button class="level" data-level="6">
+        <b>6</b>
+        <span>
+          <strong>Level 6</strong>
+          <small>Advanced · Problem-Solving</small>
+        </span>
+        <em>›</em>
+      </button>
+    </div>
+
+    <div class="quiz panel">
+      <div class="quiz-head">
+        <div>
+          <small id="difficulty">LEVEL 1 · BEGINNER</small>
+          <h3 id="questionNumber">Question 1 of 3</h3>
+        </div>
+
+        <span class="score">
+          Score: <b id="score">0</b>
+        </span>
+      </div>
+
+      <div class="bar">
+        <span id="questionBar"></span>
+      </div>
+
+      <h3 id="question">
+        What is a variable used for in programming?
+      </h3>
+
+      <div id="answers" class="answers"></div>
+
+      <div id="feedback" class="feedback" hidden></div>
+
+      <div class="quiz-actions">
+        <button class="btn outline" id="hint">Hint</button>
+
+        <button class="btn cyan" id="submit">
+          Check Answer →
+        </button>
+
+        <button class="btn gold" id="next" hidden>
+          Next Question →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY PROGRESS -->
+  <section id="progress" class="section">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+        <h2>My Progress</h2>
+      </div>
+
+      <p>Your progress is saved in this browser on this device.</p>
+    </div>
+
+    <div class="progress-grid">
+      <article class="panel">
+        <h3>Lesson Progress</h3>
+        <p id="lessonProgress">0 of 6 lessons reviewed</p>
+
+        <div class="bar">
+          <span id="lessonBar"></span>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Quiz Activity</h3>
+        <p><b id="attempts2">0</b> attempts recorded</p>
+        <p><b id="correct2">0</b> correct answers</p>
+      </article>
+
+      <article class="panel">
+        <h3>Achievements</h3>
+
+        <p id="achievement">
+          Complete a lesson or quiz to earn your first badge.
+        </p>
+
+        <span class="badge" id="badge">
+          ★ First Steps 🔒
+        </span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about panel">
+    <div>
+      <p class="eyebrow">ABOUT THIS PROJECT</p>
+      <h2>Learn Today. Build Tomorrow.</h2>
+
+      <p>
+        This prototype supports the research project
+        “Web-Based Game Application for Improving Basic Programming
+        Skills of Senior High School ICT Students.”
+        It combines programming lessons, quiz practice, feedback,
+        and progress tracking.
+      </p>
+    </div>
+
+    <div class="about-art">
+      <span>{ }</span>
+      <h3>Learn · Practice · Improve</h3>
+      <p>
+        Review a concept, answer questions, read the feedback,
+        and try again.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <b>▣ BYTEQUEST</b>
+  <span>Educational Research Prototype</span>
+</footer>
+
+</div>
+<script src="scrpt.js"></script>
+</body>
+</html>
